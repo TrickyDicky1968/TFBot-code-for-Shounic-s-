@@ -1,0 +1,79 @@
+Edited Files for Bot Code SDK
+
+(Alongside extra comments on each part and what they do for the little developer in you :D)
+
+ALL OF THIS IS IN THE GAME/SERVER/ FOLDER!!!
+
+
+This log is not easy to read, but it's the best I have to work with. I'll try to make a better one later if possible.
+
+Also big thanks to TheBetaM and his tf-solo sdk, much of the complexities of this code he wrote is commented, so it is much easier for a layman coder to understand.
+
+
+
+
+
+SDK FOLDER INSIDE OF GAME/SERVER/:
+
+Team_Train_watcher.h //For PLR integration.
+
+Server_TF.vpc //For compiling new files made for bot pass time logic behavior and Engineer relocation logic.
+
+server_base.vpc //Only for enabling lzmd nav compression for nav files.
+
+
+//Most of this is for better nav generation (no restart, compressed nav files, you get the deal). Also ladders are more implemented, which it's use mostly corresponds to VSH logic with climbing walls. Probably should be reverted if VSH logic is removed, also if you don't want automatic nav generation or compressed navs (those can cause issues potentially with old navs).
+
+nav_mesh.cpp 
+nav_mesh.h
+
+nav_ladder.cpp
+nav_ladder.h
+
+nav.generate.cpp
+
+nav_file.ccp
+
+nav_edit.cpp
+
+nav_area.cpp
+nav_area.h
+
+
+
+NEXTBOT FOLDER: //Bot movement fixes and the ability to navigate other map features (Halloween underworlds for example). Also has some extra code to work with other features regarding a bot's interactions with nextbot behaviors (respecting truce time, better retreat logic, for example).
+
+	NextBotBodyInterface.h
+	NextBotLocomotionInterface.cpp
+	NextBotLocomotionInterface.h
+
+	Path:
+		NextBotPathFollow.cpp
+		NextBotRetreatPath.h
+
+	Player:
+		NextBotPlayer.h
+		NextBotPlayerBody.h
+		NextBotPlayerLocomotion.cpp
+		NextBotPlayerLocomotion.h
+
+TF FOLDER:
+	bot:
+		All of it. //You get the deal on what this contains. Most of the issues if you plan on deleting or phasing out the other files will only affect the code in this folder. Some are much more important than others. This part is a doozy, it's best to compare code changes with the original tfbot code to get a better grasp of what each section does, or looking at the TF-SOLO dev log for edits in regards gamemode logic and what new file changes in the server folder correspond to what new features in the bot's AI.
+
+	nav_mesh: //All of this is for compressed navs, enabling nav ladders for VSH logic with climbing walls, and tweaking the general nav generation by a few schmidges (WARNING: compressed navs cannot be used without the compressed navs code present in the SDK). I'm not entirely sure how much this impacts with the bot's code directly, I'll look into this later.
+		tf_nav_interface.cpp
+		tf_nav_mesh.cpp
+		tf_nav_mesh.h
+
+	player_vs_environment:
+		tf_mann_vs_machine_logic.h //MvM logic. Most is handled in the actual bot code folder, most of this is for making return functions public to make some aspects of bots work on defender mvm.
+
+	entity_rune.h //For implementation of Halloween spells specifically.
+	func_capture_zone.cpp //Gamemode logic fix for bots (mainly PLR and others).
+	func_capture_zone.h
+	tf_ammo_pack.h //For further implementation of Halloween spells, canteens, and other collectables (mvm money, RD points, etc.). Removing this or entity_rune.h definitely messes up the logic, but luckily it's not exactly too hard to reverse and it only seems to make a return public.
+	tf_passtime_ball.cpp //PASS time behavior fixes.
+	tf_passtime_ball.h
+	tf_player.cpp //Only a few lines to make bots not fuck up as much, need to look into what it does more later.
+	tf_player.h
